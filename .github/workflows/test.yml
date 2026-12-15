@@ -28,6 +28,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
-      - name: Run test suite
-        shell: ${{ matrix.shell }}
+      - name: Run tests in Windows PowerShell
+        if: matrix.shell == 'powershell'
+        shell: powershell
+        run: ./tests/Invoke-Tests.ps1 -RequireWindowsMsi
+      - name: Run tests in PowerShell 7
+        if: matrix.shell == 'pwsh'
+        shell: pwsh
         run: ./tests/Invoke-Tests.ps1 ${{ matrix.native }}
