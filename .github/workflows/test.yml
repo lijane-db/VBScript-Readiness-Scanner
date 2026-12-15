@@ -1,0 +1,33 @@
+name: Test
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.runtime }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runtime: Windows PowerShell 5.1
+            os: windows-latest
+            shell: powershell
+            native: -RequireWindowsMsi
+          - runtime: PowerShell 7 on Windows
+            os: windows-latest
+            shell: pwsh
+            native: -RequireWindowsMsi
+          - runtime: PowerShell 7 on Linux
+            os: ubuntu-latest
+            shell: pwsh
+            native: ''
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run test suite
+        shell: ${{ matrix.shell }}
+        run: ./tests/Invoke-Tests.ps1 ${{ matrix.native }}

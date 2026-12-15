@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VBScript Readiness Scanner | Lijane Consulting</title>
+<style>
+:root{color-scheme:light;--ink:#152638;--mute:#435b6d;--line:#cbd9df;--paper:#f0f5f7;--green:#006454}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:30px 22px 48px} header{background:#102838;color:#fff;padding:30px;border-radius:12px;border-top:5px solid #6be4bd}
+.brand{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#9be9d1}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:.45rem 0}.meta{color:#d5e7ee;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:18px 0}
+.card{background:white;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--mute)}
+.card strong{display:block;color:var(--green);font-size:1.8rem;line-height:1.2}
+section{margin-top:22px} h2{margin-bottom:6px} p{margin-top:0}
+.note{padding:14px 18px;background:#fff;border-left:4px solid var(--green)}
+.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:left}
+th,td{padding:10px 12px;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid #e6eef1}
+th{background:#e2edf0} tbody tr:last-child td{border-bottom:0} tbody tr:nth-child(even){background:#f8fafb}
+footer{color:var(--mute);font-size:.85rem;margin-top:24px}
+@media print{body{background:white}main{padding:0}header{color:#102838;background:white}.brand,.meta{color:#435b6d}.table-wrap{overflow:visible} tr{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="brand">Lijane Consulting / SYNTHETIC EXAMPLE</div>
+<h1>VBScript Readiness Scanner</h1>
+<p class="meta">Deployment source inventory &nbsp;&middot;&nbsp; 2026-12-14 22:23 UTC</p>
+</header>
+<div class="metrics" aria-label="Scan totals">
+<div class="card"><strong>4</strong>Indicators</div>
+<div class="card"><strong>15</strong>Files encountered</div>
+<div class="card"><strong>1</strong>Script artifacts</div>
+<div class="card"><strong>6</strong>Text files inspected</div>
+<div class="card"><strong>4</strong>MSIs inspected</div>
+<div class="card"><strong>2</strong>Coverage entries</div>
+</div>
+<p class="note"><strong>Interpretation.</strong> Static evidence identifies candidates for review, not runtime usage or confirmed breakage. Review the coverage log before drawing conclusions.</p>
+<section><h2>Findings</h2><p>Identify the owner and confirm deployment scope before testing on a pilot.</p>
+<div class="table-wrap"><table aria-label="Findings">
+<thead><tr><th>Root</th><th>Path</th><th>Category</th><th>Evidence</th><th>Recommended next step</th></tr></thead>
+<tbody><tr><td>R1</td><td>Accounting/Deploy.cmd</td><td>Text indicator</td><td>Script host with VBS argument (line 12)</td><td>Review the call site and verify which deployment or workflow uses it.</td></tr>
+<tr><td>R1</td><td>Accounting/Scripts/MapShare.vbs</td><td>Script artifact</td><td>.vbs file present</td><td>Identify its owner and usage before deciding to retire or replace it.</td></tr>
+<tr><td>R1</td><td>Engineering/LegacyCAD.msi</td><td>MSI custom action</td><td>SetLegacyProfile (base type 38, raw type 1062, Inline script)</td><td>Check sequencing and conditions. Validate package operations on a pilot without VBScript.</td></tr>
+<tr><td>R1</td><td>Support/Bootstrap.wsf</td><td>Text indicator</td><td>VBScript script element (line 4)</td><td>Review the call site and verify which deployment or workflow uses it.</td></tr></tbody></table></div></section>
+<section><h2>Coverage</h2><p>Access errors, missed inspection and intentional exclusions.</p>
+<div class="table-wrap"><table aria-label="Coverage log">
+<thead><tr><th>Root</th><th>Path</th><th>Status</th><th>Detail</th></tr></thead>
+<tbody><tr><td>R1</td><td>Archive</td><td>Skipped</td><td>Reparse points (including symbolic links and junctions) are not followed.</td></tr>
+<tr><td>R1</td><td>Packaging/MissingMedia.msi</td><td>Error</td><td>File could not be fully inspected. Open database read-only failed (Windows Installer error 1620).</td></tr></tbody></table></div></section>
+<section><h2>Scanned roots</h2>
+<div class="table-wrap"><table aria-label="Input roots">
+<thead><tr><th>ID</th><th>Directory</th></tr></thead><tbody><tr><td>R1</td><td>D:\Demo\DeploymentSources</td></tr></tbody></table></div></section>
+<footer>VBScript Readiness Scanner v1.0.0. Scan reports may include internal names and paths. Review before sharing.</footer>
+</main></body></html>
